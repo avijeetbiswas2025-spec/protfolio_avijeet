@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Avijeet Biswas — UI/UX &amp; Brand Identity Designer | CSE</title>
+  <meta name="description" content="Portfolio of Avijeet Biswas — UI/UX Designer, Brand Identity Specialist, and Computer Science &amp; Engineering undergraduate based in Dhaka, Bangladesh." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Mobile Sidebar Toggle -->
+  <button class="mobile-nav-toggle" id="mobileNavBtn" aria-label="Toggle Menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </button>
+
+  <!-- Light/Dark + B&W/Color + Photo/Tech Controls -->
+  <div class="top-controls" role="toolbar" aria-label="Display settings">
+    <button class="ctrl-btn" id="themeToggle" title="Switch Light / Dark Mode">
+      <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+      </svg>
+      <span id="themeLabel">Dark</span>
+    </button>
+    <button class="ctrl-btn" id="bwToggle" title="Toggle Hero Photo B&W / Color">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="9"></circle>
+        <path d="M12 3v18"></path>
+      </svg>
+      <span id="bwLabel">B&amp;W</span>
+    </button>
+    <button class="ctrl-btn" id="heroModeToggle" title="Switch Hero: Group Photo / IT Tech Animation">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="16 18 22 12 16 6"></polyline>
+        <polyline points="8 6 2 12 8 18"></polyline>
+      </svg>
+      <span id="heroModeLabel">Tech BG</span>
+    </button>
+  </div>
+
+  <!-- Left Floating Sidebar Navigation -->
+  <nav class="side-nav" id="sideNav" aria-label="Primary Navigation">
+    <a href="#hero" class="nav-pill active" data-section="hero">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+      <span>Home</span>
+    </a>
+    <a href="#about" class="nav-pill" data-section="about">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+      <span>About</span>
+    </a>
+    <a href="#resume" class="nav-pill" data-section="resume">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+      <span>Resume</span>
+    </a>
+    <a href="#portfolio" class="nav-pill" data-section="portfolio">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+      <span>Portfolio</span>
+    </a>
+    <a href="#services" class="nav-pill" data-section="services">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+      <span>Services</span>
+    </a>
+    <a href="#contact" class="nav-pill" data-section="contact">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+      <span>Contact</span>
+    </a>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <header id="hero" class="hero">
+    <canvas class="hero-tech-canvas" id="techCanvas" aria-hidden="true"></canvas>
+    <div class="hero-grid">
+      <div class="hero-content">
+        <div class="hero-kicker">
+          <span class="hero-dot"></span>
+          Available for Remote UI/UX &amp; Branding Projects
+        </div>
+        <h1>Avijeet Biswas</h1>
+        <p class="hero-subtitle">
+          I'm a <span class="typed-word" id="typedText">UI/UX Designer</span><span class="cursor-blink"></span>
+        </p>
+        <div class="hero-actions">
+          <a href="#portfolio" class="btn-primary">View Selected Work</a>
+          <a href="https://wa.me/8801708647100?text=Hi%20Avijeet%2C%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" class="btn-whatsapp">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.05 0C5.5 0 .16 5.33.16 11.88c0 2.09.55 4.14 1.59 5.95L0 24l6.33-1.66a11.84 11.84 0 0 0 5.72 1.46h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.17-1.24-6.16-3.43-8.43ZM12.06 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.85 9.85 0 0 1-1.51-5.28c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.89 7c0 5.46-4.44 9.91-9.87 9.91Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.21 5.08 4.5.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/></svg>
+            WhatsApp Me
+          </a>
+          <a href="#contact" class="btn-outline">Contact</a>
+        </div>
+        <div class="hero-socials">
+          <a class="social-icon wa" href="https://wa.me/8801708647100" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.05 0C5.5 0 .16 5.33.16 11.88c0 2.09.55 4.14 1.59 5.95L0 24l6.33-1.66a11.84 11.84 0 0 0 5.72 1.46h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.17-1.24-6.16-3.43-8.43ZM12.06 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.85 9.85 0 0 1-1.51-5.28c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.89 7c0 5.46-4.44 9.91-9.87 9.91Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.21 5.08 4.5.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/></svg>
+          </a>
+          <a class="social-icon" href="https://www.behance.net/abavijeet" target="_blank" rel="noopener" aria-label="Behance" title="Behance">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.84 10.89c1.27-.58 1.94-1.58 1.94-2.99 0-2.46-1.82-3.6-4.48-3.6H1v15.4h5.65c3.05 0 4.97-1.46 4.97-4.38 0-2.07-.98-3.71-2.78-4.43zM3.96 6.82h2.2c1.12 0 1.78.52 1.78 1.54 0 1.06-.66 1.56-1.85 1.56H3.96V6.82zm2.42 10.35H3.96v-3.59h2.49c1.43 0 2.22.64 2.22 1.84 0 1.22-.82 1.75-2.29 1.75zm11.53-9.19c-3.27 0-5.45 2.41-5.45 5.98 0 3.65 2.13 6.04 5.56 6.04 2.46 0 4.35-1.22 5.05-3.45h-2.66c-.4.77-1.15 1.25-2.29 1.25-1.54 0-2.64-.95-2.78-2.72h8.01c.08-.4.11-.87.11-1.35 0-3.49-2.05-5.75-5.55-5.75zm-2.55 4.78c.19-1.51 1.15-2.48 2.55-2.48 1.45 0 2.38.94 2.56 2.48h-5.11zM14.7 5.2h6.35v1.63H14.7V5.2z"/></svg>
+          </a>
+          <a class="social-icon" href="https://kwork.com/user/avijeetbiswas" target="_blank" rel="noopener" aria-label="Kwork" title="Kwork">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4v16"></path><path d="M18 4l-9 8 9 8"></path></svg>
+          </a>
+          <a class="social-icon" href="https://www.linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+          </a>
+          <a class="social-icon" href="https://github.com" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Framed HD CSE Group Photo Card -->
+      <div class="hero-visual">
+        <div class="orbit-ring" aria-hidden="true"></div>
+        <span class="orbit-dot dot-1" aria-hidden="true"></span>
+        <span class="orbit-dot dot-2" aria-hidden="true"></span>
+        <div class="hero-photo-frame">
+          <div class="hero-photo-inner">
+            <img id="heroPhoto" src="images/hero-group.jpg" alt="Avijeet Biswas with CSE friends" />
+            <div class="hero-photo-badge">
+              <span class="badge-dot"></span>
+              CSE Squad • Computer Engineering
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ABOUT SECTION -->
+  <section id="about" class="content-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>About</h2>
+        <p>Computer Science &amp; Engineering undergraduate combining technical structure with clean visual design for web interfaces, SaaS products, and brand identities.</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-photo-card">
+          <div class="about-photo-wrap">
+            <img id="aboutPhoto" src="images/profile-grass.jpg" alt="Avijeet Biswas Portrait" />
+          </div>
+          <div class="photo-switcher">
+            <button class="photo-tab active" data-src="images/profile-grass.jpg">Outdoor</button>
+            <button class="photo-tab" data-src="images/profile-blue.jpg">Blue Shirt</button>
+          </div>
+        </div>
+
+        <div class="about-body">
+          <h3>UI/UX Designer, AI Specialist &amp; CSE Programmer</h3>
+          <p class="about-lead">
+            I design responsive websites, mobile applications, and cohesive brand systems in Figma and Adobe Illustrator — built with developer handoff and real business goals in mind.
+          </p>
+
+          <ul class="info-grid">
+            <li><strong>Name:</strong> Avijeet Biswas</li>
+            <li><strong>Age:</strong> 23</li>
+            <li><strong>Degree:</strong> B.Sc. in CSE (Ongoing)</li>
+            <li><strong>Diploma:</strong> Computer Technology (3.49)</li>
+            <li><strong>City:</strong> Dhaka, Bangladesh</li>
+            <li><strong>Hometown:</strong> Manirampur, Jashore</li>
+            <li><strong>WhatsApp:</strong> <a href="https://wa.me/8801708647100" target="_blank" rel="noopener">+880 1708-647100</a></li>
+            <li><strong>Portfolio:</strong> <a href="https://www.behance.net/abavijeet" target="_blank" rel="noopener">behance.net/abavijeet</a></li>
+          </ul>
+
+          <p>
+            With a background in Computer Science and hands-on freelance experience working with international clients on Kwork and Upwork, I bridge the gap between design aesthetics and engineering feasibility. From Figma Auto Layout systems and responsive breakpoints (1920px, 1440px, 390px) to minimalist logo systems and B2B email templates, every deliverable is built to be practical, clear, and ready for production.
+          </p>
+        </div>
+      </div>
+
+      <!-- Facts (Always Animated Counters + Tap Interaction) -->
+      <div class="facts-grid" id="factsGrid">
+        <div class="fact-card" tabindex="0" role="button" aria-label="Happy Clients">
+          <div class="fact-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><line x1="9" y1="9" x2="9.01" y2="9"></line><line x1="15" y1="9" x2="15.01" y2="9"></line></svg>
+          </div>
+          <div class="fact-num" data-target="18" data-suffix="+" data-decimals="0">0+</div>
+          <div class="fact-label">Happy Clients</div>
+        </div>
+
+        <div class="fact-card" tabindex="0" role="button" aria-label="Completed Projects">
+          <div class="fact-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+          </div>
+          <div class="fact-num" data-target="25" data-suffix="+" data-decimals="0">0+</div>
+          <div class="fact-label">Completed Projects</div>
+        </div>
+
+        <div class="fact-card" tabindex="0" role="button" aria-label="Hours of Support">
+          <div class="fact-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"></path><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path></svg>
+          </div>
+          <div class="fact-num" data-target="480" data-suffix="+" data-decimals="0">0+</div>
+          <div class="fact-label">Hours of Support</div>
+        </div>
+
+        <div class="fact-card" tabindex="0" role="button" aria-label="Kwork Client Rating">
+          <div class="fact-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+          </div>
+          <div class="fact-num" data-target="5.0" data-suffix="★" data-decimals="1">0.0★</div>
+          <div class="fact-label">Kwork Client Rating</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS SECTION -->
+  <section id="skills" class="content-section alt-bg">
+    <div class="container">
+      <div class="section-header">
+        <h2>Skills</h2>
+        <p>Core tools and technical workflows I use daily for UI/UX design, brand identity systems, and responsive front-end handoff.</p>
+      </div>
+
+      <div class="skills-grid" id="skillsGrid">
+        <div class="skill-item">
+          <div class="skill-head"><span>Figma (Auto Layout, Components, Prototyping)</span><span>95%</span></div>
+          <div class="skill-track"><div class="skill-fill" data-width="95%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-head"><span>Brand Identity &amp; Logo Systems</span><span>92%</span></div>
+          <div class="skill-track"><div class="skill-fill" data-width="92%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-head"><span>Programming (C, C++, Python, JavaScript)</span><span>86%</span></div>
+          <div class="skill-track"><div class="skill-fill" data-width="86%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-head"><span>AI Workflows, LLMs &amp; Prompt Engineering</span><span>88%</span></div>
+          <div class="skill-track"><div class="skill-fill" data-width="88%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-head"><span>Adobe Illustrator</span><span>90%</span></div>
+          <div class="skill-track"><div class="skill-fill" data-width="90%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-head"><span>Adobe Photoshop</span><span>85%</span></div>
+          <div class="skill-track"><div class="skill-fill" data-width="85%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-head"><span>Responsive Web &amp; Dashboard UI</span><span>92%</span></div>
+          <div class="skill-track"><div class="skill-fill" data-width="92%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-head"><span>HTML5 / CSS3 &amp; Developer Handoff</span><span>84%</span></div>
+          <div class="skill-track"><div class="skill-fill" data-width="84%"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESUME SECTION -->
+  <section id="resume" class="content-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Resume</h2>
+        <p>Academic background in Computer Science &amp; Engineering alongside practical remote freelance design experience.</p>
+      </div>
+
+      <div class="resume-grid">
+        <div>
+          <h3 class="resume-col-title">Summary</h3>
+          <div class="timeline-item">
+            <h4>Avijeet Biswas</h4>
+            <p class="timeline-org">UI/UX &amp; Brand Identity Designer | CSE Student</p>
+            <ul>
+              <li>Dhaka, Bangladesh (Remote Worldwide)</li>
+              <li>WhatsApp: +880 1708-647100</li>
+              <li>Behance: behance.net/abavijeet</li>
+            </ul>
+          </div>
+
+          <h3 class="resume-col-title">Education</h3>
+          <div class="timeline-item">
+            <h4>B.Sc. in Computer Science &amp; Engineering</h4>
+            <span class="timeline-date">2024 – Present</span>
+            <p class="timeline-org">Uttara University, Dhaka, Bangladesh</p>
+            <p>Focused on software engineering fundamentals, web technologies, and human-computer interaction while actively freelancing.</p>
+          </div>
+          <div class="timeline-item">
+            <h4>Diploma in Computer Technology</h4>
+            <span class="timeline-date">Completed • GPA 3.49 / 4.00</span>
+            <p class="timeline-org">Model Polytechnic Institute, Jashore</p>
+            <p>Built strong foundations in computer architecture, programming logic, and digital design workflows.</p>
+          </div>
+          <div class="timeline-item">
+            <h4>UI/UX Design Training</h4>
+            <span class="timeline-date">Certified</span>
+            <p class="timeline-org">DIPTI (Daffodil International Professional Training Institute)</p>
+            <p>Completed practical training in user research, wireframing, Figma design systems, and interactive prototyping. Recommended by Swisscontact Bangladesh.</p>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="resume-col-title">Professional Experience</h3>
+          <div class="timeline-item">
+            <h4>Freelance UI/UX &amp; Brand Identity Designer</h4>
+            <span class="timeline-date">2025 – Present</span>
+            <p class="timeline-org">Kwork, Upwork &amp; Direct International Clients (Remote)</p>
+            <ul>
+              <li>Designed responsive multi-breakpoint web UI (1920px, 1440px, 390px), custom icons, and email marketing templates for Australian B2B client <strong>Solis Property Care</strong>.</li>
+              <li>Created full brand identity, vector monogram logo, and signage mockups for <strong>ClinicOS Healthcare Software</strong> and <strong>ReCirkle</strong>.</li>
+              <li>Collaborated directly with web developers (WebDo24 LLC) for clean Figma-to-code handoff and email template production.</li>
+              <li>Maintained a <strong>5.0-star rating</strong> across verified client reviews on Kwork.</li>
+            </ul>
+          </div>
+          <div class="timeline-item">
+            <h4>Brand &amp; Visual Designer (Selected Projects)</h4>
+            <span class="timeline-date">2025 – 2026</span>
+            <p class="timeline-org">Independent &amp; Client Commissions</p>
+            <ul>
+              <li>Delivered brand identity &amp; logo guidelines presentation in Adobe Illustrator for <strong>Yvonne Rouamba Real Estate</strong>.</li>
+              <li>Designed a 64-district Bangladesh Fire Service emergency contact mobile application case study in Figma.</li>
+              <li>Built custom social media visual identities, pitch decks, and conversion-focused landing pages.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO SECTION -->
+  <section id="portfolio" class="content-section alt-bg">
+    <div class="container">
+      <div class="section-header">
+        <h2>Portfolio</h2>
+        <p>Selected real projects across responsive web UI, SaaS dashboards, mobile applications, and brand identity design. Click any item to inspect full visuals.</p>
+      </div>
+
+      <div class="filter-bar" role="tablist">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="web">Web &amp; UI/UX</button>
+        <button class="filter-btn" data-filter="app">Mobile App</button>
+        <button class="filter-btn" data-filter="branding">Brand Identity</button>
+        <button class="filter-btn" data-filter="email">Email Design</button>
+        <button class="filter-btn" data-filter="youtube">YouTube Thumbnails</button>
+      </div>
+
+      <div class="portfolio-grid" id="portfolioGrid">
+        <!-- 1: Solis Property Care -->
+        <article class="project-card" data-category="web"
+          data-title="Solis Property Care — Responsive B2B Web UI"
+          data-cat="Web & UI/UX Design"
+          data-img="images/project-solis.jpg"
+          data-desc="Complete responsive website redesign for an Australian facility & property care company. Designed in Figma across desktop (1920px / 1440px) and mobile (390px) viewports with a clean visual hierarchy and conversion-focused service cards."
+          data-tags="Figma,Responsive UI,B2B Web,Design System">
+          <div class="project-thumb">
+            <img src="images/project-solis.jpg" alt="Solis Property Care Responsive Website UI" loading="lazy" />
+          </div>
+          <div class="project-meta">
+            <div>
+              <div class="project-cat">Web &amp; UI/UX</div>
+              <h3>Solis Property Care (Australia)</h3>
+              <p>Responsive B2B facility care website across desktop &amp; mobile breakpoints.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2: NMKS NGO Website UI -->
+        <article class="project-card" data-category="web"
+          data-title="NMKS — New Manob Kalyan NGO Web Platform"
+          data-cat="Web & UI/UX Design"
+          data-img="images/project-nmks.jpg"
+          data-tall="true"
+          data-desc="Clean, transparent NGO web interface designed for New Manob Kalyan (NMKS), featuring live project progress bars, impact milestones, independent audit proof cards, and direct mobile-money donation pathways."
+          data-tags="Figma,1920px Web UI,NGO Platform,Clean Layout">
+          <div class="project-thumb">
+            <img src="images/project-nmks.jpg" alt="NMKS New Manob Kalyan NGO Website UI" loading="lazy" />
+          </div>
+          <div class="project-meta">
+            <div>
+              <div class="project-cat">Web &amp; UI/UX</div>
+              <h3>NMKS — Community NGO Website</h3>
+              <p>High-clarity charity portal with funding trackers, audit proof, and donation UX.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3: AI ORYVEN Mobile App -->
+        <article class="project-card" data-category="app"
+          data-title="AI ORYVEN — All-in-One AI Workspace Mobile App"
+          data-cat="Mobile App UI/UX"
+          data-img="images/project-ai-oryven.jpg"
+          data-desc="Modern multi-model AI mobile application designed in Figma. Includes a unified AI workspace home screen, GPT/Claude/Gemini chat interface, and an AI Image Generator with prompt & aspect-ratio controls."
+          data-tags="Figma,AI Mobile App,UI/UX Design,Design System">
+          <div class="project-thumb">
+            <img src="images/project-ai-oryven.jpg" alt="AI ORYVEN Mobile App UI Design" loading="lazy" />
+          </div>
+          <div class="project-meta">
+            <div>
+              <div class="project-cat">Mobile App</div>
+              <h3>AI ORYVEN — AI Workspace App</h3>
+              <p>All-in-one AI chat, multi-model hub, and image generator mobile interface.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4: Travel App UI/UX Design -->
+        <article class="project-card" data-category="app web"
+          data-title="Smart AI Travel — Travel App UI/UX Design"
+          data-cat="Mobile App UI/UX"
+          data-img="images/project-travel-app.jpg"
+          data-desc="AI-powered travel planning mobile application designed in Figma. Simplifies destination discovery, personalized day-by-day itineraries, and trip budgeting with crisp typography and clean visual cards."
+          data-tags="Figma,Mobile App UI,Travel UX,Interactive Prototype">
+          <div class="project-thumb">
+            <img src="images/project-travel-app.jpg" alt="Travel App UI UX Design Showcase" loading="lazy" />
+          </div>
+          <div class="project-meta">
+            <div>
+              <div class="project-cat">Mobile App</div>
+              <h3>Smart AI Travel Planner App</h3>
+              <p>AI-assisted destination discovery, itinerary generator, and trip booking UI.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5: Global Education Brand Identity -->
+        <article class="project-card" data-category="branding"
+          data-title="Global Education — Complete Brand Identity System"
+          data-cat="Brand Identity & Logo"
+          data-img="images/project-global-edu.jpg"
+          data-desc="Bold red, black, and white visual identity crafted for Global Education Consultancy. Combines a dynamic upward 'G' emblem with Acumin Variable Concept typography, business cards, digital displays, and brand storytelling."
+          data-tags="Adobe Illustrator,Brand Identity,Logo Design,Stationery">
+          <div class="project-thumb">
+            <img src="images/project-global-edu.jpg" alt="Global Education Brand Identity Board" loading="lazy" />
+          </div>
+          <div class="project-meta">
+            <div>
+              <div class="project-cat">Brand Identity</div>
+              <h3>Global Education Consultancy</h3>
+              <p>Dynamic 'G' emblem, typography system, business cards, and brand board.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6: Yvonne Rouamba Real Estate (HD YR PROJECT.jpg Thumb + Full Case Study) -->
+        <article class="project-card" data-category="branding"
+          data-title="Yvonne Rouamba Real Estate — Luxury Brand Identity"
+          data-cat="Brand Identity & Guidelines"
+          data-img="images/project-yvonne-full.jpg"
+          data-tall="true"
+          data-desc="Luxury real estate brand identity featuring a custom architectural YR monogram, Source Serif Variable typography, rose-gold & obsidian palette (#20201f, #e49c69, #f8f1e9), stationery, signage, and billboard mockups crafted in Adobe Illustrator."
+          data-tags="Adobe Illustrator,Monogram Logo,Real Estate Branding,Visual Identity">
+          <div class="project-thumb">
+            <img src="images/project-yvonne-thumb.jpg" alt="Yvonne Rouamba Real Estate Brand Identity Board" loading="lazy" />
+          </div>
+          <div class="project-meta">
+            <div>
+              <div class="project-cat">Brand Identity</div>
+              <h3>Yvonne Rouamba Real Estate</h3>
+              <p>Luxury YR monogram, typography guidelines, signage, and brand system.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 7: ClinicOS Brand Identity -->
+        <article class="project-card" data-category="branding"
+          data-title="ClinicOS — Healthcare Software Brand Identity"
+          data-cat="Brand Identity & Logo"
+          data-img="images/project-clinicos.jpg"
+          data-tall="true"
+          data-desc="Minimalist vector monogram logo, color palette, typography system, and real-world signage & stationery mockups crafted for ClinicOS, a modern clinic management software platform."
+          data-tags="Adobe Illustrator,Logo Design,Brand Identity,Healthcare SaaS">
+          <div class="project-thumb">
+            <img src="images/project-clinicos.jpg" alt="ClinicOS Brand Identity and Signage" loading="lazy" />
+          </div>
+          <div class="project-meta">
+            <div>
+              <div class="project-cat">Brand Identity</div>
+              <h3>ClinicOS Healthcare Software</h3>
+              <p>Logo mark, color guidelines, and physical signage mockups for a medical SaaS.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 8: ReCirkle Brand & App -->
+        <article class="project-card" data-category="branding app"
+          data-title="ReCirkle — Eco-Recycling Brand & Mobile App"
+          data-cat="Brand Identity & Mobile App"
+          data-img="images/project-recirkle.jpg"
+          data-desc="Circular economy visual identity and mobile interface design for ReCirkle. Built around an interlocking R-C recycling emblem, approachable eco-green tones, and clean onboarding flows."
+          data-tags="Brand Identity,Mobile UI,Figma,Sustainability">
+          <div class="project-thumb">
+            <img src="images/project-recirkle.jpg" alt="ReCirkle Recycling Mobile App and Brand" loading="lazy" />
+          </div>
+          <div class="project-meta">
+            <div>
+              <div class="project-cat">Brand Identity &amp; App</div>
+              <h3>ReCirkle Recycling Platform</h3>
+              <p>Eco-friendly brand mark and clean mobile interface for circular recycling.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 9: Solis Email Template Design -->
+        <article class="project-card" data-category="email web"
+          data-title="Solis Cleaning & Maintenance — B2B Email Template"
+          data-cat="Email Marketing Design"
+          data-img="images/project-email-solis.jpg"
+          data-desc="High-converting responsive B2B email marketing template designed for Solis Cleaning & Maintenance in Sydney, Australia. Features clear hierarchy, trust badges, and dual residential/commercial quote CTAs."
+          data-tags="Email Design,B2B Marketing,Figma,Conversion UI">
+          <div class="project-thumb">
+            <img src="images/project-email-solis.jpg" alt="Solis Cleaning and Maintenance Email Template Design" loading="lazy" />
+          </div>
+          <div class="project-meta">
+            <div>
+              <div class="project-cat">Email Design</div>
+              <h3>Solis Property Care — Email UI</h3>
+              <p>Modular B2B marketing email template with clear quote CTAs and trust cards.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 10: UK Tope Fishing YouTube Thumbnail -->
+        <article class="project-card" data-category="youtube"
+          data-title="UK Tope Fishing — High-CTR YouTube Thumbnail"
+          data-cat="YouTube Thumbnail Design"
+          data-img="images/project-yt-tope.jpg"
+          data-desc="Eye-catching YouTube thumbnail designed in Adobe Photoshop for a UK sea-fishing channel. Uses bold red impact typography, clean subject cutout, depth layering, and vibrant ocean contrast to maximize click-through rate."
+          data-tags="Photoshop,YouTube Thumbnail,High CTR,Photo Manipulation">
+          <div class="project-thumb">
+            <img src="images/project-yt-tope.jpg" alt="UK Tope Fishing YouTube Thumbnail Design" loading="lazy" />
+          </div>
+          <div class="project-meta">
+            <div>
+              <div class="project-cat">YouTube Thumbnails</div>
+              <h3>UK Tope Fishing Thumbnail</h3>
+              <p>High-contrast outdoor fishing thumbnail crafted for maximum YouTube CTR.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 11: HRF Fishing for Wrasse YouTube Thumbnail -->
+        <article class="project-card" data-category="youtube"
+          data-title="HRF Fishing for Wrasse — YouTube Thumbnail"
+          data-cat="YouTube Thumbnail Design"
+          data-img="images/project-yt-wrasse.jpg"
+          data-desc="Vibrant dual-subject YouTube thumbnail designed in Adobe Photoshop featuring layered behind-subject headline typography, crisp color grading, and dynamic ocean elements."
+          data-tags="Photoshop,YouTube Thumbnail,Color Grading,Typography">
+          <div class="project-thumb">
+            <img src="images/project-yt-wrasse.jpg" alt="HRF Fishing for Wrasse YouTube Thumbnail Design" loading="lazy" />
+          </div>
+          <div class="project-meta">
+            <div>
+              <div class="project-cat">YouTube Thumbnails</div>
+              <h3>HRF Fishing for Wrasse Thumbnail</h3>
+              <p>Layered subject composition with bold red &amp; white typography for YouTube.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 12: Modern Apps & Websites UI/UX Showcase (Clean HD sk.jpg) -->
+        <article class="project-card" data-category="web app"
+          data-title="Modern Apps & Website UI/UX Design Showcase"
+          data-cat="UI/UX & Product Design"
+          data-img="images/project-kwork-showcase.jpg"
+          data-desc="Curated showcase of modern responsive websites, AI mobile apps, and Figma design systems crafted for startups and international clients — backed by a 5.0-star rating on Kwork."
+          data-tags="Figma,Responsive Web,Mobile App UI,5.0★ Rated">
+          <div class="project-thumb">
+            <img src="images/project-kwork-showcase.jpg" alt="Modern Apps and Website UI UX Design Showcase" loading="lazy" />
+          </div>
+          <div class="project-meta">
+            <div>
+              <div class="project-cat">Web &amp; App UI/UX</div>
+              <h3>Modern Apps &amp; Web UI Showcase</h3>
+              <p>Responsive Figma interfaces, mobile flows, and brand-ready product UI.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES SECTION (With Floating Background Project Visuals) -->
+  <section id="services" class="content-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Services</h2>
+        <p>Practical, pixel-accurate design services tailored for startups, agencies, and growing businesses.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-bg" style="background-image: url('images/project-solis.jpg');"></div>
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+          </div>
+          <h3>Website &amp; Landing Page UI</h3>
+          <p>Responsive web interfaces built in Figma with Auto Layout and clean breakpoints ready for front-end development.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-bg" style="background-image: url('images/project-ai-oryven.jpg');"></div>
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+          </div>
+          <h3>Mobile App &amp; SaaS Dashboards</h3>
+          <p>User-friendly mobile flows and data-rich SaaS dashboards structured for clarity, speed, and usability.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-bg" style="background-image: url('images/project-yvonne-thumb.jpg');"></div>
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"></path><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path><path d="M2 2l7.586 7.586"></path></svg>
+          </div>
+          <h3>Brand Identity &amp; Logos</h3>
+          <p>Minimalist vector logos, typography systems, color guidelines, and stationery mockups that make brands memorable.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-bg" style="background-image: url('images/project-email-solis.jpg');"></div>
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+          </div>
+          <h3>Email Marketing Templates</h3>
+          <p>Clean, modular B2B email layouts and custom icon sets designed for high readability across email clients.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-bg" style="background-image: url('images/project-yt-wrasse.jpg');"></div>
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+          </div>
+          <h3>Social &amp; Thumbnail Creatives</h3>
+          <p>High-CTR YouTube thumbnails, ad visuals, and social media graphics with bold typography and crisp composition.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-bg" style="background-image: url('images/project-kwork-showcase.jpg');"></div>
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+          </div>
+          <h3>Developer-Ready Handoff</h3>
+          <p>With a CSE background, I organize layers, specs, and HTML/CSS structure so developers can build without guesswork.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS SECTION (Continuous Auto-Gliding Infinite Marquee) -->
+  <section id="testimonials" class="content-section alt-bg">
+    <div class="container">
+      <div class="section-header">
+        <h2>Client Feedback</h2>
+        <p>Verified feedback from international freelance collaborations and project partners.</p>
+      </div>
+    </div>
+
+    <div class="feedback-marquee-wrap" aria-label="Client Testimonials">
+      <div class="feedback-marquee-track">
+        <!-- Set 1 -->
+        <div class="testimonial-box">
+          <div>
+            <div class="quote-mark">“</div>
+            <p class="testimonial-quote">Exceptional design works and collaborative communication. Highly recommended.</p>
+          </div>
+          <div class="testimonial-footer">
+            <div class="testimonial-author">
+              <strong>Verified International B2B Client</strong>
+              <span>Email Template Design &amp; Assets • Kwork</span>
+            </div>
+            <div class="stars">★★★★★ 5.0</div>
+          </div>
+        </div>
+
+        <div class="testimonial-box">
+          <div>
+            <div class="quote-mark">“</div>
+            <p class="testimonial-quote">Clean, responsive Figma layouts across 1920px, 1440px, and mobile viewports. Avijeet understood our B2B service structure quickly and delivered on schedule.</p>
+          </div>
+          <div class="testimonial-footer">
+            <div class="testimonial-author">
+              <strong>Solis Property Care</strong>
+              <span>Responsive Web UI &amp; Email • Australia</span>
+            </div>
+            <div class="stars">★★★★★ 5.0</div>
+          </div>
+        </div>
+
+        <div class="testimonial-box">
+          <div>
+            <div class="quote-mark">“</div>
+            <p class="testimonial-quote">The vector monogram, color palette, and signage mockups gave ClinicOS a sharp, credible brand identity right out of the gate.</p>
+          </div>
+          <div class="testimonial-footer">
+            <div class="testimonial-author">
+              <strong>ClinicOS Software</strong>
+              <span>Brand Identity &amp; Logo • Healthcare SaaS</span>
+            </div>
+            <div class="stars">★★★★★ 5.0</div>
+          </div>
+        </div>
+
+        <div class="testimonial-box">
+          <div>
+            <div class="quote-mark">“</div>
+            <p class="testimonial-quote">Because of his Computer Science background, his Figma files use proper Auto Layout and reusable components—making HTML/CSS handoff smooth and fast.</p>
+          </div>
+          <div class="testimonial-footer">
+            <div class="testimonial-author">
+              <strong>WebDo24 LLC</strong>
+              <span>Frontend &amp; Email Collaboration • Kwork</span>
+            </div>
+            <div class="stars">★★★★★ 5.0</div>
+          </div>
+        </div>
+
+        <!-- Set 2 (Duplicate for seamless infinite continuous glide) -->
+        <div class="testimonial-box" aria-hidden="true">
+          <div>
+            <div class="quote-mark">“</div>
+            <p class="testimonial-quote">Exceptional design works and collaborative communication. Highly recommended.</p>
+          </div>
+          <div class="testimonial-footer">
+            <div class="testimonial-author">
+              <strong>Verified International B2B Client</strong>
+              <span>Email Template Design &amp; Assets • Kwork</span>
+            </div>
+            <div class="stars">★★★★★ 5.0</div>
+          </div>
+        </div>
+
+        <div class="testimonial-box" aria-hidden="true">
+          <div>
+            <div class="quote-mark">“</div>
+            <p class="testimonial-quote">Clean, responsive Figma layouts across 1920px, 1440px, and mobile viewports. Avijeet understood our B2B service structure quickly and delivered on schedule.</p>
+          </div>
+          <div class="testimonial-footer">
+            <div class="testimonial-author">
+              <strong>Solis Property Care</strong>
+              <span>Responsive Web UI &amp; Email • Australia</span>
+            </div>
+            <div class="stars">★★★★★ 5.0</div>
+          </div>
+        </div>
+
+        <div class="testimonial-box" aria-hidden="true">
+          <div>
+            <div class="quote-mark">“</div>
+            <p class="testimonial-quote">The vector monogram, color palette, and signage mockups gave ClinicOS a sharp, credible brand identity right out of the gate.</p>
+          </div>
+          <div class="testimonial-footer">
+            <div class="testimonial-author">
+              <strong>ClinicOS Software</strong>
+              <span>Brand Identity &amp; Logo • Healthcare SaaS</span>
+            </div>
+            <div class="stars">★★★★★ 5.0</div>
+          </div>
+        </div>
+
+        <div class="testimonial-box" aria-hidden="true">
+          <div>
+            <div class="quote-mark">“</div>
+            <p class="testimonial-quote">Because of his Computer Science background, his Figma files use proper Auto Layout and reusable components—making HTML/CSS handoff smooth and fast.</p>
+          </div>
+          <div class="testimonial-footer">
+            <div class="testimonial-author">
+              <strong>WebDo24 LLC</strong>
+              <span>Frontend &amp; Email Collaboration • Kwork</span>
+            </div>
+            <div class="stars">★★★★★ 5.0</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section id="contact" class="content-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Contact</h2>
+        <p>Have a website, app, or branding project in mind? Reach out directly on WhatsApp or send a quick message below.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div>
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            </div>
+            <div>
+              <h4>Location</h4>
+              <p>Uttara, Dhaka, Bangladesh (Remote Worldwide)</p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon wa">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.05 0C5.5 0 .16 5.33.16 11.88c0 2.09.55 4.14 1.59 5.95L0 24l6.33-1.66a11.84 11.84 0 0 0 5.72 1.46h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.17-1.24-6.16-3.43-8.43ZM12.06 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.85 9.85 0 0 1-1.51-5.28c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.89 7c0 5.46-4.44 9.91-9.87 9.91Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.21 5.08 4.5.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/></svg>
+            </div>
+            <div>
+              <h4>WhatsApp (Direct Chat)</h4>
+              <a href="https://wa.me/8801708647100?text=Hi%20Avijeet%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener">+880 1708-647100 — Click to Chat</a>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+            </div>
+            <div>
+              <h4>Behance Portfolio</h4>
+              <a href="https://www.behance.net/abavijeet" target="_blank" rel="noopener">behance.net/abavijeet</a>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contactForm">
+          <div class="form-row">
+            <input type="text" id="cfName" class="form-control" placeholder="Your Name" required />
+            <input type="email" id="cfEmail" class="form-control" placeholder="Your Email" required />
+          </div>
+          <div class="form-group">
+            <input type="text" id="cfSubject" class="form-control" placeholder="Project Subject (e.g., Website UI, Logo & Branding)" required />
+          </div>
+          <div class="form-group">
+            <textarea id="cfMessage" class="form-control" placeholder="Tell me briefly about your project..." required></textarea>
+          </div>
+          <button type="submit" class="btn-whatsapp">
+            Send via WhatsApp
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <h3>Avijeet Biswas</h3>
+    <p>UI/UX Designer, Brand Identity Specialist &amp; Computer Science Undergraduate based in Dhaka, Bangladesh.</p>
+    <div class="footer-socials">
+      <a class="social-icon wa" href="https://wa.me/8801708647100" target="_blank" rel="noopener" aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.05 0C5.5 0 .16 5.33.16 11.88c0 2.09.55 4.14 1.59 5.95L0 24l6.33-1.66a11.84 11.84 0 0 0 5.72 1.46h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.17-1.24-6.16-3.43-8.43ZM12.06 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.85 9.85 0 0 1-1.51-5.28c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.89 7c0 5.46-4.44 9.91-9.87 9.91Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.21 5.08 4.5.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/></svg>
+      </a>
+      <a class="social-icon" href="https://www.behance.net/abavijeet" target="_blank" rel="noopener" aria-label="Behance">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.84 10.89c1.27-.58 1.94-1.58 1.94-2.99 0-2.46-1.82-3.6-4.48-3.6H1v15.4h5.65c3.05 0 4.97-1.46 4.97-4.38 0-2.07-.98-3.71-2.78-4.43zM3.96 6.82h2.2c1.12 0 1.78.52 1.78 1.54 0 1.06-.66 1.56-1.85 1.56H3.96V6.82zm2.42 10.35H3.96v-3.59h2.49c1.43 0 2.22.64 2.22 1.84 0 1.22-.82 1.75-2.29 1.75zm11.53-9.19c-3.27 0-5.45 2.41-5.45 5.98 0 3.65 2.13 6.04 5.56 6.04 2.46 0 4.35-1.22 5.05-3.45h-2.66c-.4.77-1.15 1.25-2.29 1.25-1.54 0-2.64-.95-2.78-2.72h8.01c.08-.4.11-.87.11-1.35 0-3.49-2.05-5.75-5.55-5.75zm-2.55 4.78c.19-1.51 1.15-2.48 2.55-2.48 1.45 0 2.38.94 2.56 2.48h-5.11zM14.7 5.2h6.35v1.63H14.7V5.2z"/></svg>
+      </a>
+      <a class="social-icon" href="https://kwork.com/user/avijeetbiswas" target="_blank" rel="noopener" aria-label="Kwork">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4v16"></path><path d="M18 4l-9 8 9 8"></path></svg>
+      </a>
+    </div>
+    <div class="copyright">&copy; <span id="yearNow"></span> Avijeet Biswas. All rights reserved.</div>
+  </footer>
+
+  <!-- Floating WhatsApp + Back to Top -->
+  <div class="floating-actions">
+    <a class="fab-wa" href="https://wa.me/8801708647100?text=Hi%20Avijeet%2C%20I%20saw%20your%20portfolio." target="_blank" rel="noopener" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">
+      <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.05 0C5.5 0 .16 5.33.16 11.88c0 2.09.55 4.14 1.59 5.95L0 24l6.33-1.66a11.84 11.84 0 0 0 5.72 1.46h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.17-1.24-6.16-3.43-8.43ZM12.06 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.85 9.85 0 0 1-1.51-5.28c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.89 7c0 5.46-4.44 9.91-9.87 9.91Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.21 5.08 4.5.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/></svg>
+    </a>
+    <button class="fab-top" id="backToTop" aria-label="Back to top" title="Back to top">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="20" height="20"><polyline points="18 15 12 9 6 15"></polyline></svg>
+    </button>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="modal-backdrop" id="projectModal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+      <div class="modal-img-wrap" id="modalImgWrap">
+        <img id="modalImg" src="" alt="" />
+        <div class="modal-scroll-hint" id="modalScrollHint">↓ Scroll inside preview to view full Behance case study</div>
+      </div>
+      <div class="modal-info">
+        <div class="project-cat" id="modalCat"></div>
+        <h3 id="modalTitle"></h3>
+        <p id="modalDesc"></p>
+        <div class="modal-tags" id="modalTags"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
